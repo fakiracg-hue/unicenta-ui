@@ -3,6 +3,8 @@ on:
   push:
     branches: [ui-futurista]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,6 +28,15 @@ jobs:
         with:
           name: vista-previa-tema
           path: preview/*.png
+      - name: Publicar capturas en la rama capturas
+        run: |
+          cd preview
+          git init -q -b capturas
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add .
+          git commit -qm "Capturas del tema ($GITHUB_SHA)"
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" capturas
       - name: Listar resultado
         run: ls -la target | head -30
       - uses: actions/upload-artifact@v4
