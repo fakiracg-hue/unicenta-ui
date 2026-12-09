@@ -26,6 +26,15 @@ public final class ThemePreview {
   private ThemePreview() {
   }
 
+  private static void layoutAll(java.awt.Container c) {
+    c.doLayout();
+    for (java.awt.Component k : c.getComponents()) {
+      if (k instanceof java.awt.Container) {
+        layoutAll((java.awt.Container) k);
+      }
+    }
+  }
+
   public static void main(String[] args) throws Exception {
     boolean dark = args.length == 0 || !"light".equals(args[0]);
     UIManager.setLookAndFeel(dark ? new FuturisticDarkLaf() : new FuturisticLightLaf());
@@ -54,25 +63,23 @@ public final class ThemePreview {
         for (String k : new String[]{"7", "8", "9", "Borrar", "4", "5", "6", "Cobrar"}) {
           JButton b = new JButton(k);
           if ("Cobrar".equals(k)) {
-            b.putClientProperty("JButton.buttonType", "default");
-            ((JButton) b).setDefaultCapable(true);
             root.putClientProperty("cobrar", b);
           }
           b.setPreferredSize(new Dimension(90, 56));
           keys.add(b);
         }
         root.add(keys, BorderLayout.SOUTH);
-        javax.swing.JFrame frame = new javax.swing.JFrame();
-        frame.getRootPane().setDefaultButton((JButton) root.getClientProperty("cobrar"));
-        frame.setContentPane(root);
-        frame.pack();
-        frame.setSize(Math.max(frame.getWidth(), 720), Math.max(frame.getHeight(), 420));
-        frame.getContentPane().doLayout();
-        root.setSize(frame.getSize());
+        javax.swing.JRootPane rp = new javax.swing.JRootPane();
+        rp.setContentPane(root);
+        rp.setDefaultButton((JButton) root.getClientProperty("cobrar"));
+        rp.setSize(760, 440);
+        rp.doLayout();
         root.doLayout();
-        BufferedImage img = new BufferedImage(root.getWidth(), root.getHeight(), BufferedImage.TYPE_INT_RGB);
+        java.awt.Component[] all = new java.awt.Component[]{rp};
+        BufferedImage img = new BufferedImage(rp.getWidth(), rp.getHeight(), BufferedImage.TYPE_INT_RGB);
         java.awt.Graphics2D g = img.createGraphics();
-        root.printAll(g);
+        layoutAll(rp);
+        rp.printAll(g);
         g.dispose();
         ImageIO.write(img, "png", out);
       } catch (Exception e) {
