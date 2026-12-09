@@ -152,6 +152,8 @@ public final class FuturisticTheme {
     d.put("Table.rowHeight", ROW_HEIGHT);
     d.put("Table.selectionBackground", c(p.accent2));
     d.put("Table.selectionForeground", c(Color.WHITE));
+    d.put("Table.selectionInactiveBackground", c(p.accent2));
+    d.put("Table.selectionInactiveForeground", c(Color.WHITE));
     d.put("Table.showHorizontalLines", Boolean.TRUE);
     d.put("Table.showVerticalLines", Boolean.FALSE);
     d.put("Table.alternateRowColor", c(dark ? p.background.brighter() : p.surfaceAlt));
@@ -162,6 +164,8 @@ public final class FuturisticTheme {
     d.put("List.foreground", c(p.text));
     d.put("List.selectionBackground", c(p.accent2));
     d.put("List.selectionForeground", c(Color.WHITE));
+    d.put("List.selectionInactiveBackground", c(p.accent2));
+    d.put("List.selectionInactiveForeground", c(Color.WHITE));
     d.put("Tree.background", c(p.surface));
     d.put("Tree.selectionBackground", c(p.accent2));
     d.put("Tree.selectionForeground", c(Color.WHITE));
