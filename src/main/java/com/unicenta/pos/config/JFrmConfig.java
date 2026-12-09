@@ -111,7 +111,7 @@ public class JFrmConfig extends javax.swing.JFrame {
                     if (!(laf instanceof MetalLookAndFeel) && laf instanceof LookAndFeel) {
                         UIManager.setLookAndFeel((LookAndFeel) laf);
                     } else {
-                        UIManager.setLookAndFeel("com.formdev.flatlaf.intellijthemes.FlatGrayIJTheme");
+                        UIManager.setLookAndFeel("com.unicenta.pos.util.FuturisticDarkLaf");
                     }
                 } catch (Exception e) {
                     System.out.println("Cannot set Look and Feel "+e.getMessage());

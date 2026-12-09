@@ -98,7 +98,7 @@ public class StartPOS {
         if (!(laf instanceof MetalLookAndFeel) && laf instanceof LookAndFeel) {
           UIManager.setLookAndFeel((LookAndFeel) laf);
         } else {
-          UIManager.setLookAndFeel("com.formdev.flatlaf.intellijthemes.FlatGrayIJTheme");
+          UIManager.setLookAndFeel("com.unicenta.pos.util.FuturisticDarkLaf");
         }
       } catch (Exception e) {
         log.error("Cannot set Look and Feel ${0}", e.getMessage());

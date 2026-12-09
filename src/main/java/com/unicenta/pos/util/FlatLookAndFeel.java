@@ -33,6 +33,9 @@ public class FlatLookAndFeel {
         });
 
 
+        // Temas futuristas de JCell
+        lafs.put(FuturisticDarkLaf.NAME, FuturisticDarkLaf.class.getName());
+        lafs.put(FuturisticLightLaf.NAME, FuturisticLightLaf.class.getName());
         return lafs;
     }
 
