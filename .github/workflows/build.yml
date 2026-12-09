@@ -15,6 +15,17 @@ jobs:
           cache: maven
       - name: Compilar
         run: mvn -B -ntp -DskipTests clean package
+      - name: Vista previa del tema
+        run: |
+          mvn -B -ntp -q dependency:build-classpath -Dmdep.outputFile=cp.txt
+          mkdir -p preview
+          for m in dark light; do
+            java -Djava.awt.headless=true -cp "target/classes:$(cat cp.txt)" com.unicenta.pos.util.ThemePreview $m preview/tema-$m.png
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vista-previa-tema
+          path: preview/*.png
       - name: Listar resultado
         run: ls -la target | head -30
       - uses: actions/upload-artifact@v4
