@@ -320,6 +320,13 @@
       <groupId>com.unicenta</groupId>
       <artifactId>unicenta-plugins</artifactId>
       <version>1.1</version>
+      <exclusions>
+        <!-- uk.co.pos_apps:openbravo:1.0-SNAPSHOT no existe en ningún repositorio público y el código no la usa -->
+        <exclusion>
+          <groupId>uk.co.pos_apps</groupId>
+          <artifactId>openbravo</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <!-- Retirada: uk.co.pos_apps:openbravo:1.0-SNAPSHOT no existe en ningún repositorio público y el código no la usa. -->
     <dependency>
